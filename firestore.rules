@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // Admins are listed by uid in /admins/{uid}. Create these documents in the Firebase console only;
+    // clients can never write to /admins.
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /households/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+          && request.resource.data.appliances is list && request.resource.data.appliances.size() <= 60
+          && request.resource.data.scenarios is list && request.resource.data.scenarios.size() <= 30;
+      }
+      // Legacy collections from earlier versions (read/delete only, so old data can be migrated and removed).
+      match /appliances/{id} { allow read, delete: if isOwner(uid); }
+      match /scenarios/{id}  { allow read, delete: if isOwner(uid); }
+      match /preferences/{doc} { allow read, write: if isOwner(uid); }
+      match /billHistory/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && request.resource.data.billingMonth is string && (
+          (request.resource.data.get('kind', 'estimated') == 'estimated'
+            && request.resource.data.estimatedTotal is number && request.resource.data.totalUnits is number)
+          || (request.resource.data.kind == 'actual'
+            && request.resource.data.actualUnits is number && request.resource.data.actualUnits >= 0
+            && request.resource.data.actualTotal is number && request.resource.data.actualTotal >= 0));
+        allow update: if false; // saved bills are immutable
+      }
+    }
+
+    // Tariffs: any signed-in user can read; only admins can write.
+    match /tariffs/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && request.resource.data.slabs is list
+        && request.resource.data.slabs.size() >= 1 && request.resource.data.slabs.size() <= 12
+        && request.resource.data.state is string && request.resource.data.fixedCharge is number;
+      allow delete: if isAdmin();
+    }
+    // Shared reports: anyone with the unguessable link can read ONE document (get); nobody can list them.
+    // Owners can list and delete their own links. Only whitelisted fields are allowed, so no personal data can leak.
+    match /shared/{id} {
+      allow get: if true;
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.estimatedTotal is number
+        && request.resource.data.keys().hasOnly(['ownerUid','billingMonth','totalUnits','energyCharges','fixedCharges','additionalCharges','electricityDuty','estimatedTotal','days','slabs','tariff','createdAt']);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+    // Feedback: signed-in users may submit; nobody can read it from the client (view it in the console).
+    match /feedback/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.message is string && request.resource.data.message.size() >= 5 && request.resource.data.message.size() <= 1000;
+    }
+    match /admins/{id} { allow read: if isOwner(id); allow write: if false; }
+  }
+}

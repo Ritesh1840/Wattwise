@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — WattWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/pro.css"><link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.theme=localStorage.getItem("wattwise-theme")||"light"</script></head>
+<body data-mode="login" class="auth-body">
+<main class="auth-card"><a class="auth-brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M18 5 8 18h7l-1 9 10-13h-7z"/></svg>WattWise</a>
+<h1>Welcome back</h1><p class="subhead">Sign in to your household energy dashboard.</p>
+<form id="authForm" novalidate><label>Email<input id="email" type="email" autocomplete="email" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><a href="#" id="resetLink" class="auth-link">Forgot password?</a>
+<p id="authMsg" class="auth-msg" role="alert"></p>
+<button class="primary-btn full" id="submitBtn" type="submit">Sign in</button></form>
+<div class="auth-or"><span>or</span></div>
+<button class="outline-btn full" id="googleBtn" type="button">Continue with Google</button>
+<p class="auth-alt">New to WattWise? <a href="register.html">Create an account</a></p></main>
+<script type="module" src="js/auth/auth-ui.js"></script></body></html>

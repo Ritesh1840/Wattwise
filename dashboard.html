@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="WattWise helps Indian households understand electricity bills, appliance usage and savings scenarios.">
+  <title>WattWise — Electricity bill estimator and energy planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pro.css">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html" aria-label="WattWise home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M18 5 8 18h7l-1 9 10-13h-7z"/></svg><span class="brand-name">WattWise</span></a>
+    <nav class="side-nav" aria-label="Main navigation">
+      <div class="side-label">Analyze</div>
+      <button class="nav-link active" data-page="calculator"><i data-lucide="layout-dashboard"></i> Overview</button>
+      <button class="nav-link" data-page="breakdown"><i data-lucide="receipt-text"></i> Bill breakdown</button>
+      <button class="nav-link" data-page="simulator"><i data-lucide="sliders-horizontal"></i> What-if simulator</button>
+      <button class="nav-link" data-page="tips"><i data-lucide="leaf"></i> Recommendations</button>
+      <div class="side-label">Records</div>
+      <button class="nav-link" data-page="history"><i data-lucide="history"></i> Bill history</button>
+      <button class="nav-link" data-page="compare"><i data-lucide="scale"></i> Actual vs estimate</button>
+      <button class="nav-link" data-page="budget"><i data-lucide="bell"></i> Budget &amp; alerts</button>
+      <div class="side-label">Account</div>
+      <button class="nav-link" data-page="profile"><i data-lucide="user"></i> Profile &amp; households</button>
+      <button class="nav-link hidden" id="navAdmin" data-page="admin"><i data-lucide="shield-check"></i> Tariff management</button>
+      <button class="nav-link" data-page="help"><i data-lucide="circle-help"></i> Help &amp; about</button>
+    </nav>
+    <div class="sidebar-bottom"><button class="nav-link" id="sideLogout" type="button"><i data-lucide="log-out"></i> Sign out</button><div class="side-foot">WattWise<br><span>Estimates only. Not a utility bill.</span></div></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="crumbTitle">Overview</strong></div>
+      <div class="top-actions">
+        <select id="hhSelect" class="hh-select" aria-label="Active household"></select>
+        <span class="demo-pill" id="tariffPill"><span></span><b id="tariffPillText">Demo tariff</b></span>
+        <span class="demo-pill" id="syncState" role="status">Local only</span>
+        <button class="demo-pill" id="alertPill" type="button">No alerts</button>
+        <button class="icon-btn" id="shareBtn" title="Copy configuration link" aria-label="Copy configuration link"><i data-lucide="share-2"></i></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+        <button class="avatar" id="avatarBtn" title="Profile" aria-label="Open profile">WW</button>
+        <button class="icon-btn" id="logoutBtn" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+      <section class="page active" id="page-calculator">
+        <div class="welcome-row">
+          <div><h1>Overview</h1><p class="subhead">Estimated bill, usage and appliance costs for the selected household.</p></div>
+          <div class="period-control"><label for="billingDays">Billing period</label><select id="billingDays"><option value="30">30 days</option><option value="28">28 days</option><option value="31">31 days</option></select></div>
+        </div>
+
+        <div class="control-strip">
+          <div class="control-field"><label for="profileSelect">HOUSEHOLD PROFILE</label><select id="profileSelect"></select></div>
+          <div class="control-field"><label for="stateSelect">STATE / TARIFF DEMO</label><select id="stateSelect"></select></div>
+          <div class="control-field"><label for="seasonSelect">SEASONAL PRESET</label><select id="seasonSelect"><option value="custom">Custom usage</option><option value="summer">☀ Summer</option><option value="winter">❄ Winter</option></select></div>
+          <div class="control-note"><i data-lucide="shield-check"></i><span>Sample rates only — not official utility tariffs.</span></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card featured"><div class="metric-top"><span>Estimated monthly bill</span><span class="metric-icon"><i data-lucide="wallet"></i></span></div><div class="metric-value" id="billTotal">₹0</div><div class="metric-foot"><span class="positive"><i data-lucide="activity"></i> Live estimate</span><span id="billState">Based on demo tariff</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Monthly consumption</span><span class="metric-icon blue"><i data-lucide="zap"></i></span></div><div class="metric-value" id="totalUnits">0 <small>kWh</small></div><div class="metric-foot"><span id="dailyUnits">0 units / day</span><span class="muted">Energy used</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Fixed charges</span><span class="metric-icon yellow"><i data-lucide="calendar-days"></i></span></div><div class="metric-value" id="fixedTotal">₹0</div><div class="metric-foot"><span class="muted">Monthly tariff charge</span><span class="muted">Before duty</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Daily average cost</span><span class="metric-icon purple"><i data-lucide="trending-down"></i></span></div><div class="metric-value" id="dailyCost">₹0</div><div class="metric-foot"><span id="dutyTotal">Duty ₹0</span><span class="muted">Per day</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel appliance-panel">
+            <div class="panel-heading"><div><h2>Your appliances <span class="count-badge" id="applianceCount">0</span></h2><p>Adjust usage to see your bill update instantly.</p></div><button class="primary-btn small" id="addApplianceBtn"><i data-lucide="plus"></i> Add appliance</button></div>
+            <div class="appliance-list" id="applianceList"></div>
+            <div class="panel-bottom"><span><i data-lucide="info"></i> Estimates use rated wattage and daily hours.</span><button class="text-btn" id="restoreProfile">Restore profile defaults</button></div>
+          </section>
+          <aside class="panel insights-panel">
+            <div class="panel-heading"><div><h2>Energy insights</h2></div></div>
+            <div class="donut-wrap"><div class="donut" id="usageDonut"><div><strong id="donutUnits">0</strong><span>kWh / month</span></div></div><div class="donut-legend" id="donutLegend"></div></div>
+            <div class="insight-callout"><span class="callout-icon"><i data-lucide="sparkles"></i></span><div><strong>Smart recommendation</strong><p id="smartRecommendation">Add appliances to generate an insight based on your usage.</p></div></div>
+            <button class="outline-btn full" data-goto="simulator">Explore savings scenarios <i data-lucide="arrow-up-right"></i></button>
+          </aside>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel chart-panel"><div class="panel-heading"><div><h2>Your energy through the year</h2><p>Illustrative history based on your current estimate.</p></div><span class="chart-legend"><i></i> Units</span></div><div id="monthlyChart" class="svg-chart"></div></section>
+          <section class="panel ranking-panel"><div class="panel-heading"><div><h2>Costliest appliances</h2><p>Ranked by estimated monthly energy cost.</p></div></div><div id="applianceRanking" class="ranking-list"></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-breakdown">
+        <div class="page-intro"><h1>Your bill, <em>decoded.</em></h1><p class="subhead">See how every unit and charge contributes to your estimated payable amount.</p></div>
+        <div class="bill-hero"><div><span class="bill-label">ESTIMATED PAYABLE AMOUNT</span><div class="bill-amount" id="breakdownTotal">₹0</div><p id="billMeta">0 units · 30-day billing period</p></div><div class="bill-hero-icon"><i data-lucide="file-check-2"></i></div></div>
+        <div class="content-grid breakdown-grid">
+          <section class="panel"><div class="panel-heading"><div><h2>Slab-wise energy charges</h2><p>Each portion of your usage is charged at its own slab rate.</p></div></div><div id="slabRows" class="slab-rows"></div><div class="slab-visual"><div class="slab-bar" id="slabBar"></div><div class="slab-axis" id="slabAxis"></div></div><div class="threshold-note" id="thresholdNote"></div></section>
+          <section class="panel bill-summary-panel"><div class="panel-heading"><div><h2>Charge breakdown</h2></div></div><div id="chargeRows" class="charge-rows"></div><div class="total-row"><span>Estimated total</span><strong id="chargeGrandTotal">₹0</strong></div><div class="save-bill"><label>Billing month<input type="month" id="billMonth"></label><button class="primary-btn full" id="saveBill"><i data-lucide="save"></i> Save this bill</button></div><button class="outline-btn full" id="printBill"><i data-lucide="printer"></i> Print bill summary</button></section>
+        </div>
+        <section class="panel calculation-panel"><button class="expand-heading" id="calcToggle" aria-expanded="false"><span><i data-lucide="calculator"></i><span><strong>How is this calculated?</strong><small>View the formula and assumptions used in this estimate.</small></span></span><i data-lucide="chevron-down"></i></button><div class="calculation-details hidden" id="calcDetails"><p><strong>1. Appliance consumption</strong><br>Daily kWh = (Wattage × Quantity × Daily hours) ÷ 1,000. Monthly kWh = Daily kWh × billing days.</p><p><strong>2. Progressive slab charges</strong><br>Units are allocated from the lowest slab upward. Only the units inside each slab use that slab's rate — not all units at the highest rate.</p><p><strong>3. Final estimate</strong><br>Energy charge + fixed charge + configured other charges + electricity duty. Duty is applied using the method shown in the selected demo tariff.</p><p class="disclaimer">This is an educational estimate. Actual bills can include meter rent, subsidies, taxes, adjustments, minimum charges and provider-specific rules not represented here.</p></div></section>
+      </section>
+
+      <section class="page" id="page-simulator">
+        <div class="page-intro"><h1>What if you <em>used less?</em></h1><p class="subhead">Tune everyday habits and instantly see the potential impact on your electricity bill.</p></div>
+        <div class="sim-layout"><section class="panel scenario-controls"><div class="panel-heading"><div><h2>Adjust appliance usage</h2><p>Changes here won't overwrite your original household profile.</p></div><button class="text-btn" id="resetScenario">Reset</button></div><div id="scenarioSliders"></div><div class="scenario-actions"><button class="primary-btn" id="saveScenario"><i data-lucide="bookmark-plus"></i> Save scenario</button><button class="outline-btn" id="compareScenario"><i data-lucide="git-compare"></i> Compare saved</button></div><div id="savedScenarios" class="saved-list"></div></section>
+          <aside class="sim-results"><div class="panel comparison-card"><h2>Your potential savings</h2><div class="compare-columns"><div><span class="compare-label">CURRENT USAGE</span><strong id="currentBill">₹0</strong><small id="currentUnits">0 kWh</small></div><div class="compare-arrow"><i data-lucide="arrow-right"></i></div><div><span class="compare-label">OPTIMIZED</span><strong class="green-text" id="optimizedBill">₹0</strong><small id="optimizedUnits">0 kWh</small></div></div><div class="savings-box"><span><i data-lucide="trending-down"></i> ESTIMATED MONTHLY SAVINGS</span><strong id="savingsAmount">₹0</strong><small id="savingsUnits">0 units saved · 0% reduction</small></div><div class="comparison-meter"><div id="comparisonMeterFill"></div></div><p class="fine-print">Savings are estimates based on your selected demo tariff and adjusted appliance hours.</p></div><div class="panel saved-compare hidden" id="comparePanel"><div class="panel-heading"><h2>Saved scenario comparison</h2><button class="icon-btn" id="closeCompare" aria-label="Close comparison"><i data-lucide="x"></i></button></div><div id="compareContent"></div></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-tips">
+        <div class="page-intro"><h1>Make every unit <em>count.</em></h1><p class="subhead">Practical, everyday ideas to reduce consumption without compromising comfort.</p></div>
+        <div class="season-banner"><div class="season-icon"><i data-lucide="sun"></i></div><div><span class="eyebrow">SEASONAL PLAYBOOK</span><h2 id="seasonTitle">Summer energy guide</h2><p id="seasonDescription">Stay comfortable while keeping cooling costs in check.</p></div><div class="season-actions"><button class="outline-btn" id="applySeason">Apply summer preset</button></div></div>
+        <div class="tip-filters" id="tipFilters"><button class="filter-chip active" data-filter="All">All tips</button><button class="filter-chip" data-filter="AC">Air conditioning</button><button class="filter-chip" data-filter="Lighting">Lighting</button><button class="filter-chip" data-filter="Kitchen">Kitchen</button><button class="filter-chip" data-filter="Refrigeration">Refrigeration</button><button class="filter-chip" data-filter="Electronics">Electronics</button><button class="filter-chip" data-filter="Habits">Home habits</button></div>
+        <h2 class="sub-h">Recommendations for your appliances</h2><p class="fine-print">Rule-based, calculated from your inputs and the selected demo tariff.</p><div class="tips-grid" id="recList"></div><h2 class="sub-h">General tips</h2><div class="tips-grid" id="tipsGrid"></div>
+        <div class="tip-disclaimer">Potential savings vary by appliance efficiency, household habits, weather and electricity tariff. Tips are general guidance, not guaranteed savings.</div>
+      </section>
+      <section class="page" id="page-history">
+        <div class="page-intro"><h1>Bill history</h1><p class="subhead">Each saved bill keeps the tariff and appliances used at the time.</p></div>
+        <section class="panel"><div class="panel-heading"><h2>Saved bills</h2><div class="hist-tools"><input type="month" id="histFilter" aria-label="Filter by month"><button class="text-btn" id="histClear">Clear filter</button></div></div><div id="histList"><div class="skeleton"></div></div></section>
+        <div class="content-grid"><section class="panel"><h2>Units and cost by month</h2><div style="position:relative;height:260px"><canvas id="histChart" aria-label="Saved bills chart" role="img"></canvas></div><div id="histEmpty" class="empty-state hidden">Save at least one bill to see your trend.</div></section>
+        <aside class="panel"><h2>Next-bill forecast</h2><div id="forecast"></div></aside></div>
+        <section class="panel"><h2>Shared links</h2><p class="fine-print">Links you created. Revoke one to stop sharing it.</p><div id="shareList"></div></section>
+      </section>
+      <section class="page" id="page-profile">
+        <div class="page-intro"><h1>Profile &amp; settings</h1></div>
+        <section class="panel profile-form"><div class="photo-row"><span class="photo-prev" id="pfPhotoPrev" aria-hidden="true"></span><div><label class="outline-btn small file-btn">Upload photo<input type="file" id="pfPhoto" accept="image/*" hidden></label> <button class="outline-btn small" id="pfPhotoDel" type="button">Remove</button><p class="fine-print">Cropped to a small square in your browser and saved to your profile.</p></div></div><label>Name<input id="pfName" maxlength="60"></label><label>Email<input id="pfEmail" disabled></label><label>Preferred state tariff<select id="pfTariff"></select></label><label>Default billing period<select id="pfDays"><option value="28">28 days</option><option value="30">30 days</option><option value="31">31 days</option></select></label><label>Theme<select id="pfTheme"><option value="light">Light</option><option value="dark">Dark</option></select></label><div class="modal-actions"><button class="outline-btn" id="pfLogout">Sign out</button><button class="primary-btn" id="pfSave">Save settings</button></div></section>
+        <section class="panel profile-form"><h2>Households</h2><p class="fine-print">Each household keeps its own appliances and scenarios. Switch from the top bar.</p><div id="hhList"></div><label>Household name<input id="hhName" maxlength="40" placeholder="e.g. Parents' flat"></label><button class="primary-btn" id="hhAdd" type="button">Add household</button></section>
+        <section class="panel profile-form"><h2>Account</h2><p id="verifyState" role="status"></p><button class="outline-btn" id="verifyBtn">Send verification email</button><button class="outline-btn" id="csvBtn">Export my data (CSV)</button>
+          <label id="delPwWrap">Password (to confirm deletion)<input id="delPw" type="password" autocomplete="current-password"></label><button class="outline-btn danger" id="delAccount">Delete account and all data</button></section>
+      </section>
+      <section class="page" id="page-compare">
+        <div class="page-intro"><h1>Actual vs estimated</h1><p class="subhead">Enter the figures printed on your real electricity bill and see how the WattWise estimate compares.</p></div>
+        <section class="panel profile-form"><h2>Record an actual bill</h2><label>Billing month<input type="month" id="actMonth"></label><label>Bill date (optional)<input type="date" id="actDate"></label><label>Units consumed (kWh)<input type="number" id="actUnits" min="0" max="100000" step="0.01" inputmode="decimal"></label><label>Bill amount (₹)<input type="number" id="actTotal" min="0" step="0.01" inputmode="decimal"></label><label>Note (optional)<input id="actNote" maxlength="200"></label><button class="primary-btn" id="actSave">Save actual bill</button></section>
+        <section class="panel"><h2>Comparisons</h2><p class="fine-print">WattWise uses a simplified tariff model. Real bills can include surcharges, arrears, taxes and subsidies that are not modelled.</p><div id="cmpList"></div></section>
+      </section>
+      <section class="page" id="page-budget">
+        <div class="page-intro"><h1>Budget &amp; alerts</h1><p class="subhead">Set limits for your monthly estimate. Alerts are checked against your current appliance set.</p></div>
+        <section class="panel profile-form"><label>Monthly budget (₹)<input type="number" id="bdAmount" min="0" step="1" inputmode="decimal"></label><label>Maximum expected units (kWh)<input type="number" id="bdMax" min="0" step="1" inputmode="decimal"></label><label>Target monthly units (kWh)<input type="number" id="bdTarget" min="0" step="1" inputmode="decimal"></label><button class="primary-btn" id="bdSave">Save limits</button></section>
+        <section class="panel"><h2>Current alerts</h2><div id="alertList"></div></section>
+        <section class="panel"><h2>Benchmark</h2><div id="benchBody"></div></section>
+      </section>
+      <section class="page" id="page-admin">
+        <div class="page-intro"><h1>Tariff management</h1><p class="subhead">For administrators. Stored tariffs apply to every user; Firestore rules block everyone else from writing.</p></div>
+        <section class="panel profile-form wide"><h2 id="tfTitle">Add tariff</h2>
+          <label>Tariff ID<input id="tfId" maxlength="40" placeholder="e.g. karnataka-bescom-domestic"></label><label>State<input id="tfState" maxlength="40"></label><label>Distribution company<input id="tfDiscom" maxlength="60"></label>
+          <label>Category<select id="tfCat"><option value="domestic">Domestic</option><option value="commercial">Commercial</option></select></label>
+          <label>Verification status<select id="tfStatus"><option value="demo">Demonstration</option><option value="user">User-configured</option><option value="verified">Official, verified</option></select></label>
+          <label>Source URL (required if verified)<input id="tfSource" type="url" placeholder="https://"></label><label>Effective from<input id="tfDate" type="date"></label>
+          <label>Fixed charge (₹)<input id="tfFixed" type="number" min="0" step="0.01"></label><label>Electricity duty (% of energy charges)<input id="tfDuty" type="number" min="0" max="100" step="0.01"></label>
+          <label>Slabs: one per line as “upper limit, rate”. Leave the limit blank on the last line.<textarea id="tfSlabs" rows="5"></textarea></label>
+          <label>Additional charges: one per line as “name, amount”<textarea id="tfOther" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" id="tfActive" checked> Active</label>
+          <div class="modal-actions"><button class="outline-btn" id="tfReset" type="button">Clear</button><button class="primary-btn" id="tfSave" type="button">Save tariff</button></div></section>
+        <section class="panel"><h2>Stored tariffs</h2><div id="tfList"></div></section>
+      </section>
+      <section class="page" id="page-help">
+        <div class="page-intro"><h1>Help &amp; about</h1></div>
+        <section class="panel"><h2>FAQ</h2>
+          <details class="hist-item"><summary>How is my bill calculated?</summary><div class="hist-body">Units are split across the tariff slabs; each slab’s units are multiplied by that slab’s rate, then fixed charges, other charges and duty are added.</div></details>
+          <details class="hist-item"><summary>Are the tariffs official?</summary><div class="hist-body">No. Bundled tariffs are demonstration values and are labelled that way. Verify them against your distribution company’s tariff order before relying on an estimate.</div></details>
+          <details class="hist-item"><summary>Why does my actual bill differ?</summary><div class="hist-body">Meter dates, surcharges, taxes, arrears, subsidies and appliances not listed all change a real bill. Use Actual vs estimate to see the gap.</div></details>
+          <details class="hist-item"><summary>Are recommendations AI?</summary><div class="hist-body">No. They are transparent rules applied to your appliance list and selected tariff.</div></details>
+          <details class="hist-item"><summary>Is the forecast a prediction?</summary><div class="hist-body">No. It averages your last saved bills and is an estimate only.</div></details></section>
+        <section class="panel"><h2>About WattWise</h2><p>WattWise helps households estimate electricity bills, find costly appliances, test savings and track real bills against estimates.</p><h3>Privacy</h3><p>Your appliances, bills, scenarios and settings are stored in Firebase under your account and readable only by you (enforced by Firestore rules). Nothing is sold or shared. You can export your data as CSV or delete your account and all data from Profile &amp; settings.</p></section>
+        <section class="panel profile-form"><h2>Feedback</h2><label>Message<textarea id="fbText" rows="4" maxlength="1000"></textarea></label><button class="primary-btn" id="fbSend">Send feedback</button></section>
+      </section>
+    </div>
+    <footer class="footer"><span>© 2026 WattWise</span><span>Built for smarter energy consumption. <i data-lucide="heart"></i></span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="applianceModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><h2 id="modalTitle">Add an appliance</h2></div><button class="icon-btn" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div><form id="applianceForm"><input type="hidden" id="editId"><label>Appliance name<input id="applianceName" maxlength="40" required placeholder="e.g. Air conditioner"></label><div class="form-grid"><label>Wattage (W)<input id="applianceWatts" type="number" min="1" max="20000" required></label><label>Quantity<input id="applianceQty" type="number" min="1" max="50" required></label><label>Hours per day<input id="applianceHours" type="number" min="0" max="24" step=".25" required></label><label>Icon<select id="applianceIcon"><option value="zap">⚡ Energy</option><option value="wind">❄ Cooling / Fan</option><option value="lightbulb">💡 Lighting</option><option value="refrigerator">🧊 Refrigerator</option><option value="tv">📺 Television</option><option value="monitor">💻 Computer</option><option value="droplets">🚿 Water</option><option value="chef-hat">🍳 Kitchen</option></select></label></div><p class="form-error" id="formError"></p><div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save appliance</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
