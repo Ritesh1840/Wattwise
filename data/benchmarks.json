@@ -1,0 +1,9 @@
+{
+  "note": "Illustrative guide ranges in kWh per month. These are NOT official statistics; edit this file with figures from a source you trust.",
+  "types": {
+    "Student / Bachelor": { "low": 60, "high": 150 },
+    "Small Family": { "low": 120, "high": 250 },
+    "Medium Family": { "low": 220, "high": 400 },
+    "Large Family": { "low": 350, "high": 650 }
+  }
+}

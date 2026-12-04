@@ -1,0 +1,213 @@
+{
+  "Small Family": [
+    {
+      "name": "Ceiling Fan",
+      "watts": 75,
+      "qty": 2,
+      "hours": 8,
+      "icon": "wind"
+    },
+    {
+      "name": "LED Bulb",
+      "watts": 9,
+      "qty": 5,
+      "hours": 5,
+      "icon": "lightbulb"
+    },
+    {
+      "name": "Refrigerator",
+      "watts": 180,
+      "qty": 1,
+      "hours": 8,
+      "icon": "refrigerator"
+    },
+    {
+      "name": "Television",
+      "watts": 100,
+      "qty": 1,
+      "hours": 3,
+      "icon": "tv"
+    },
+    {
+      "name": "Wi-Fi Router",
+      "watts": 12,
+      "qty": 1,
+      "hours": 24,
+      "icon": "wifi"
+    }
+  ],
+  "Medium Family": [
+    {
+      "name": "Air Conditioner",
+      "watts": 1500,
+      "qty": 1,
+      "hours": 5,
+      "icon": "wind"
+    },
+    {
+      "name": "Ceiling Fan",
+      "watts": 75,
+      "qty": 3,
+      "hours": 9,
+      "icon": "wind"
+    },
+    {
+      "name": "LED Bulb",
+      "watts": 9,
+      "qty": 7,
+      "hours": 6,
+      "icon": "lightbulb"
+    },
+    {
+      "name": "Refrigerator",
+      "watts": 180,
+      "qty": 1,
+      "hours": 8,
+      "icon": "refrigerator"
+    },
+    {
+      "name": "Television",
+      "watts": 100,
+      "qty": 1,
+      "hours": 4,
+      "icon": "tv"
+    },
+    {
+      "name": "Washing Machine",
+      "watts": 500,
+      "qty": 1,
+      "hours": 0.8,
+      "icon": "washing-machine"
+    },
+    {
+      "name": "Water Heater",
+      "watts": 2000,
+      "qty": 1,
+      "hours": 0.4,
+      "icon": "droplets"
+    },
+    {
+      "name": "Wi-Fi Router",
+      "watts": 12,
+      "qty": 1,
+      "hours": 24,
+      "icon": "wifi"
+    }
+  ],
+  "Large Family": [
+    {
+      "name": "Air Conditioner",
+      "watts": 1500,
+      "qty": 2,
+      "hours": 6,
+      "icon": "wind"
+    },
+    {
+      "name": "Ceiling Fan",
+      "watts": 75,
+      "qty": 5,
+      "hours": 10,
+      "icon": "wind"
+    },
+    {
+      "name": "LED Bulb",
+      "watts": 9,
+      "qty": 10,
+      "hours": 6,
+      "icon": "lightbulb"
+    },
+    {
+      "name": "Refrigerator",
+      "watts": 220,
+      "qty": 1,
+      "hours": 10,
+      "icon": "refrigerator"
+    },
+    {
+      "name": "Television",
+      "watts": 120,
+      "qty": 2,
+      "hours": 5,
+      "icon": "tv"
+    },
+    {
+      "name": "Washing Machine",
+      "watts": 600,
+      "qty": 1,
+      "hours": 1,
+      "icon": "washing-machine"
+    },
+    {
+      "name": "Water Heater",
+      "watts": 2000,
+      "qty": 2,
+      "hours": 0.6,
+      "icon": "droplets"
+    },
+    {
+      "name": "Water Pump",
+      "watts": 750,
+      "qty": 1,
+      "hours": 1,
+      "icon": "droplets"
+    },
+    {
+      "name": "Microwave",
+      "watts": 1200,
+      "qty": 1,
+      "hours": 0.3,
+      "icon": "chef-hat"
+    },
+    {
+      "name": "Wi-Fi Router",
+      "watts": 12,
+      "qty": 1,
+      "hours": 24,
+      "icon": "wifi"
+    }
+  ],
+  "Student / Bachelor": [
+    {
+      "name": "Ceiling Fan",
+      "watts": 75,
+      "qty": 1,
+      "hours": 10,
+      "icon": "wind"
+    },
+    {
+      "name": "LED Bulb",
+      "watts": 9,
+      "qty": 3,
+      "hours": 6,
+      "icon": "lightbulb"
+    },
+    {
+      "name": "Laptop",
+      "watts": 65,
+      "qty": 1,
+      "hours": 8,
+      "icon": "laptop"
+    },
+    {
+      "name": "Refrigerator",
+      "watts": 150,
+      "qty": 1,
+      "hours": 6,
+      "icon": "refrigerator"
+    },
+    {
+      "name": "Television",
+      "watts": 100,
+      "qty": 1,
+      "hours": 2,
+      "icon": "tv"
+    },
+    {
+      "name": "Wi-Fi Router",
+      "watts": 12,
+      "qty": 1,
+      "hours": 24,
+      "icon": "wifi"
+    }
+  ]
+}

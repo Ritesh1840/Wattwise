@@ -1,0 +1,199 @@
+{
+  "note": "All configurations are fictional demonstration rates for the WattWise prototype. They are not official or current utility tariffs.",
+  "tariffs": [
+    {
+      "id": "west-bengal",
+      "state": "West Bengal",
+      "discom": "WattWise WB Demo Utility",
+      "fixedCharge": 50,
+      "duty": {
+        "type": "percent_energy",
+        "value": 5
+      },
+      "otherCharges": [
+        {
+          "name": "Demo service charge",
+          "amount": 12
+        }
+      ],
+      "slabs": [
+        {
+          "upto": 100,
+          "rate": 3
+        },
+        {
+          "upto": 200,
+          "rate": 5
+        },
+        {
+          "upto": 300,
+          "rate": 7
+        },
+        {
+          "upto": null,
+          "rate": 8
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "state": "Delhi",
+      "discom": "WattWise Delhi Demo Utility",
+      "fixedCharge": 65,
+      "duty": {
+        "type": "percent_energy",
+        "value": 4
+      },
+      "otherCharges": [
+        {
+          "name": "Demo service charge",
+          "amount": 10
+        }
+      ],
+      "slabs": [
+        {
+          "upto": 100,
+          "rate": 2.5
+        },
+        {
+          "upto": 200,
+          "rate": 4.5
+        },
+        {
+          "upto": 400,
+          "rate": 6.5
+        },
+        {
+          "upto": null,
+          "rate": 7.5
+        }
+      ]
+    },
+    {
+      "id": "maharashtra",
+      "state": "Maharashtra",
+      "discom": "WattWise Maharashtra Demo Utility",
+      "fixedCharge": 75,
+      "duty": {
+        "type": "percent_energy",
+        "value": 8
+      },
+      "otherCharges": [
+        {
+          "name": "Demo service charge",
+          "amount": 15
+        }
+      ],
+      "slabs": [
+        {
+          "upto": 100,
+          "rate": 3.5
+        },
+        {
+          "upto": 300,
+          "rate": 5.5
+        },
+        {
+          "upto": 500,
+          "rate": 7.25
+        },
+        {
+          "upto": null,
+          "rate": 8.5
+        }
+      ]
+    },
+    {
+      "id": "karnataka",
+      "state": "Karnataka",
+      "discom": "WattWise Karnataka Demo Utility",
+      "fixedCharge": 55,
+      "duty": {
+        "type": "percent_energy",
+        "value": 6
+      },
+      "otherCharges": [],
+      "slabs": [
+        {
+          "upto": 100,
+          "rate": 3
+        },
+        {
+          "upto": 200,
+          "rate": 4.8
+        },
+        {
+          "upto": 400,
+          "rate": 6.8
+        },
+        {
+          "upto": null,
+          "rate": 8
+        }
+      ]
+    },
+    {
+      "id": "tamil-nadu",
+      "state": "Tamil Nadu",
+      "discom": "WattWise Tamil Nadu Demo Utility",
+      "fixedCharge": 40,
+      "duty": {
+        "type": "percent_total",
+        "value": 3
+      },
+      "otherCharges": [
+        {
+          "name": "Demo meter charge",
+          "amount": 8
+        }
+      ],
+      "slabs": [
+        {
+          "upto": 100,
+          "rate": 2.8
+        },
+        {
+          "upto": 200,
+          "rate": 4.2
+        },
+        {
+          "upto": 400,
+          "rate": 6.2
+        },
+        {
+          "upto": null,
+          "rate": 7.8
+        }
+      ]
+    },
+    {
+      "id": "telangana",
+      "state": "Telangana",
+      "discom": "WattWise Telangana Demo Utility",
+      "fixedCharge": 60,
+      "duty": {
+        "type": "percent_energy",
+        "value": 5
+      },
+      "otherCharges": [],
+      "slabs": [
+        {
+          "upto": 100,
+          "rate": 3.2
+        },
+        {
+          "upto": 200,
+          "rate": 5
+        },
+        {
+          "upto": 300,
+          "rate": 6.7
+        },
+        {
+          "upto": null,
+          "rate": 8.2
+        }
+      ]
+    }
+  ]
+}

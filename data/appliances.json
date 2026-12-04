@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Air Conditioner",
+    "watts": 1500,
+    "qty": 1,
+    "hours": 6,
+    "icon": "wind"
+  },
+  {
+    "name": "Ceiling Fan",
+    "watts": 75,
+    "qty": 3,
+    "hours": 10,
+    "icon": "wind"
+  },
+  {
+    "name": "LED Bulb",
+    "watts": 9,
+    "qty": 6,
+    "hours": 6,
+    "icon": "lightbulb"
+  },
+  {
+    "name": "Refrigerator",
+    "watts": 180,
+    "qty": 1,
+    "hours": 8,
+    "icon": "refrigerator"
+  },
+  {
+    "name": "Television",
+    "watts": 100,
+    "qty": 1,
+    "hours": 4,
+    "icon": "tv"
+  },
+  {
+    "name": "Washing Machine",
+    "watts": 500,
+    "qty": 1,
+    "hours": 0.8,
+    "icon": "washing-machine"
+  },
+  {
+    "name": "Water Heater",
+    "watts": 2000,
+    "qty": 1,
+    "hours": 0.5,
+    "icon": "droplets"
+  },
+  {
+    "name": "Laptop",
+    "watts": 65,
+    "qty": 1,
+    "hours": 6,
+    "icon": "laptop"
+  },
+  {
+    "name": "Wi-Fi Router",
+    "watts": 12,
+    "qty": 1,
+    "hours": 24,
+    "icon": "wifi"
+  }
+]
